@@ -249,4 +249,129 @@ public class TestAlienJUnitAI {
 		assertEquals(piernasAntes, alien.getNumeroPies());
 	}
 
+	/**
+	 * Valida que el precio total inicial sea igual al precio del cuerpo.
+	 */
+	@Test
+	public void testPrecioTotalInicial() {
+
+		Alien alien = new Alien(10, "Verde");
+
+		assertEquals(2.0, alien.getPrecioTotal(), DELTA);
+	}
+
+	/**
+	 * Valida el cálculo del precio total después de agregar extremidades.
+	 */
+	@Test
+	public void testPrecioTotalConExtremidades() {
+
+		Alien alien = new Alien(10, "Azul");
+
+		alien.agregarBrazos(2);
+		alien.agregarPiernas(2);
+
+		assertEquals(6.0, alien.getPrecioTotal(), DELTA);
+	}
+
+	/**
+	 * Valida el cálculo del precio total después de agregar ojos.
+	 */
+	@Test
+	public void testPrecioTotalConOjos() {
+
+		Alien alien = new Alien(10, "Rojo");
+
+		alien.agregarOjos(3);
+
+		assertEquals(3.5, alien.getPrecioTotal(), DELTA);
+	}
+
+	/**
+	 * Valida el cálculo del precio total combinando brazos, piernas y ojos.
+	 */
+	@Test
+	public void testPrecioTotalCombinado() {
+
+		Alien alien = new Alien(20, "Negro");
+
+		alien.agregarBrazos(2);
+		alien.agregarPiernas(2);
+		alien.agregarOjos(3);
+
+		assertEquals(15.0, alien.getPrecioTotal(), DELTA);
+	}
+
+	@Test
+	public void testAgregarOjosValidoTamanioPequenio() {
+
+		Alien alien = new Alien(8, "Verde");
+
+		boolean resultado = alien.agregarOjos(3);
+
+		assertTrue(resultado);
+		assertEquals(3, alien.getNumeroOjos());
+	}
+
+	@Test
+	public void testAgregarOjosExcediendoLimiteTamanioPequenio() {
+
+		Alien alien = new Alien(8, "Verde");
+
+		boolean resultado = alien.agregarOjos(4);
+
+		assertFalse(resultado);
+		assertEquals(0, alien.getNumeroOjos());
+	}
+
+	@Test
+	public void testAgregarOjosValidoTamanioMediano() {
+
+		Alien alien = new Alien(15, "Azul");
+
+		boolean resultado = alien.agregarOjos(5);
+
+		assertTrue(resultado);
+		assertEquals(5, alien.getNumeroOjos());
+	}
+
+	@Test
+	public void testAgregarOjosValidoTamanioGrande() {
+
+		Alien alien = new Alien(25, "Rojo");
+
+		boolean resultado = alien.agregarOjos(7);
+
+		assertTrue(resultado);
+		assertEquals(7, alien.getNumeroOjos());
+	}
+
+	@Test
+	public void testAgregarOjosAcumuladosExcedeLimite() {
+
+		Alien alien = new Alien(15, "Negro");
+
+		alien.agregarOjos(4);
+
+		boolean resultado = alien.agregarOjos(2);
+
+		assertFalse(resultado);
+
+		assertEquals(4, alien.getNumeroOjos());
+	}
+
+	@Test
+	public void testPrecioTotalNoCambiaCuandoAgregarOjosFalla() {
+
+		Alien alien = new Alien(15, "Morado");
+
+		alien.agregarOjos(5);
+
+		double precioAntes = alien.getPrecioTotal();
+
+		boolean resultado = alien.agregarOjos(1);
+
+		assertFalse(resultado);
+		assertEquals(precioAntes, alien.getPrecioTotal(), DELTA);
+	}
 }
