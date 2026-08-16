@@ -11,4 +11,18 @@ public class Alien {
 	private double precioOjo;
 	private double precioCuerpo;
 
+	public Alien(int tamanio, String color) {
+
+		if (tamanio < 5) {
+			this.tamanio = 5;
+		} else if (tamanio > 30) {
+			this.tamanio = 30;
+		} else {
+			this.tamanio = tamanio;
+		}
+		this.color = color;
+		this.precioCuerpo = this.tamanio * 0.20;
+		this.precioExtremidad = this.tamanio * 0.10;
+		this.precioOjo = this.tamanio * 0.05;
+	}
 }
