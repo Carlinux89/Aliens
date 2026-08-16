@@ -1,7 +1,9 @@
 package com.krakedev.test.JUnit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
@@ -102,4 +104,149 @@ public class TestAlienJUnitAI {
 
 		alien.imprimir();
 	}
+
+	/**
+	 * Caso válido: Agrega brazos cuando el alien no tiene extremidades.
+	 */
+	@Test
+	public void testAgregarBrazosValido() {
+
+		Alien alien = new Alien(10, "Verde");
+
+		boolean resultado = alien.agregarBrazos(4);
+
+		assertTrue(resultado);
+		assertEquals(4, alien.getNumeroBrazos());
+		assertEquals(0, alien.getNumeroPies());
+	}
+
+	/**
+	 * Caso válido: Agrega piernas cuando el alien no tiene extremidades.
+	 */
+	@Test
+	public void testAgregarPiernasValido() {
+
+		Alien alien = new Alien(10, "Azul");
+
+		boolean resultado = alien.agregarPiernas(3);
+
+		assertTrue(resultado);
+		assertEquals(3, alien.getNumeroPies());
+		assertEquals(0, alien.getNumeroBrazos());
+	}
+
+	/**
+	 * Caso combinado: Primero agrega brazos y luego piernas.
+	 */
+	@Test
+	public void testAgregarBrazosLuegoPiernas() {
+
+		Alien alien = new Alien(15, "Rojo");
+
+		boolean resultadoBrazos = alien.agregarBrazos(4);
+		boolean resultadoPiernas = alien.agregarPiernas(2);
+
+		assertTrue(resultadoBrazos);
+		assertTrue(resultadoPiernas);
+
+		assertEquals(4, alien.getNumeroBrazos());
+		assertEquals(2, alien.getNumeroPies());
+	}
+
+	/**
+	 * Caso combinado: Primero agrega piernas y luego brazos.
+	 */
+	@Test
+	public void testAgregarPiernasLuegoBrazos() {
+
+		Alien alien = new Alien(15, "Negro");
+
+		boolean resultadoPiernas = alien.agregarPiernas(5);
+		boolean resultadoBrazos = alien.agregarBrazos(3);
+
+		assertTrue(resultadoPiernas);
+		assertTrue(resultadoBrazos);
+
+		assertEquals(5, alien.getNumeroPies());
+		assertEquals(3, alien.getNumeroBrazos());
+	}
+
+	/**
+	 * Caso límite: El total actual es exactamente 10. Según la implementación,
+	 * todavía permite agregar.
+	 */
+	@Test
+	public void testAgregarBrazosConTotalExactamenteDiez() {
+
+		Alien alien = new Alien(20, "Morado");
+
+		alien.agregarBrazos(5);
+		alien.agregarPiernas(5);
+
+		boolean resultado = alien.agregarBrazos(1);
+
+		assertTrue(resultado);
+		assertEquals(6, alien.getNumeroBrazos());
+		assertEquals(5, alien.getNumeroPies());
+	}
+
+	/**
+	 * Caso límite: El total actual es exactamente 10. Según la implementación,
+	 * todavía permite agregar piernas.
+	 */
+	@Test
+	public void testAgregarPiernasConTotalExactamenteDiez() {
+
+		Alien alien = new Alien(20, "Amarillo");
+
+		alien.agregarBrazos(6);
+		alien.agregarPiernas(4);
+
+		boolean resultado = alien.agregarPiernas(2);
+
+		assertTrue(resultado);
+		assertEquals(6, alien.getNumeroBrazos());
+		assertEquals(6, alien.getNumeroPies());
+	}
+
+	/**
+	 * Caso inválido: Ya tiene más de 10 extremidades. No debe permitir agregar más
+	 * brazos.
+	 */
+	@Test
+	public void testAgregarBrazosRechazado() {
+
+		Alien alien = new Alien(20, "Gris");
+
+		alien.agregarBrazos(8);
+		alien.agregarPiernas(4);
+
+		int brazosAntes = alien.getNumeroBrazos();
+
+		boolean resultado = alien.agregarBrazos(2);
+
+		assertFalse(resultado);
+		assertEquals(brazosAntes, alien.getNumeroBrazos());
+	}
+
+	/**
+	 * Caso inválido: Ya tiene más de 10 extremidades. No debe permitir agregar más
+	 * piernas.
+	 */
+	@Test
+	public void testAgregarPiernasRechazado() {
+
+		Alien alien = new Alien(20, "Celeste");
+
+		alien.agregarBrazos(7);
+		alien.agregarPiernas(5);
+
+		int piernasAntes = alien.getNumeroPies();
+
+		boolean resultado = alien.agregarPiernas(1);
+
+		assertFalse(resultado);
+		assertEquals(piernasAntes, alien.getNumeroPies());
+	}
+
 }

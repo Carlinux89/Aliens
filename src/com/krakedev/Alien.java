@@ -65,4 +65,26 @@ public class Alien {
 				+ "\n precio Cuerpo :" + precioCuerpo;
 		System.out.println(mensaje);
 	}
+
+	public boolean agregarBrazos(int cantidadBrazos) {
+		int totalExtremidades = this.numeroBrazos + this.numeroPies;
+		if (totalExtremidades <= 10) {
+			this.numeroBrazos = this.numeroBrazos + cantidadBrazos;
+			// forma corta para la suma del lado izquiero+ lado derecho
+//			this.numeroBrazos += cantidadBrazos;
+			return true;
+		} else {
+			return false;
+		}
+	}
+
+	public boolean agregarPiernas(int cantidadPiernas) {
+		int totalExtremidades = this.numeroBrazos + this.numeroPies;
+		if (totalExtremidades <= 10) {
+			this.numeroPies += cantidadPiernas;
+			return true;
+		} else {
+			return false;
+		}
+	}
 }
