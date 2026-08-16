@@ -25,4 +25,44 @@ public class Alien {
 		this.precioExtremidad = this.tamanio * 0.10;
 		this.precioOjo = this.tamanio * 0.05;
 	}
+
+	public int getTamanio() {
+		return tamanio;
+	}
+
+	public String getColor() {
+		return color;
+	}
+
+	public int getNumeroOjos() {
+		return numeroOjos;
+	}
+
+	public int getNumeroBrazos() {
+		return numeroBrazos;
+	}
+
+	public int getNumeroPies() {
+		return numeroPies;
+	}
+
+	public double getPrecioExtremidad() {
+		return precioExtremidad;
+	}
+
+	public double getPrecioOjo() {
+		return precioOjo;
+	}
+
+	public double getPrecioCuerpo() {
+		return precioCuerpo;
+	}
+
+	public void imprimir() {
+		String mensaje = "===== DATOS ALIENS=====" + "\n tamanio :" + tamanio + "\n color :" + color
+				+ "\n numero Ojos :" + numeroOjos + "\n número Brazos :" + numeroBrazos + "\n número Pies :"
+				+ numeroPies + "\n precio Extremidades :" + precioExtremidad + "\n precio Ojos :" + precioOjo
+				+ "\n precio Cuerpo :" + precioCuerpo;
+		System.out.println(mensaje);
+	}
 }
