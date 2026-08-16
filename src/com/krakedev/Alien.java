@@ -10,6 +10,7 @@ public class Alien {
 	private double precioExtremidad;
 	private double precioOjo;
 	private double precioCuerpo;
+	private double precioTotal;
 
 	public Alien(int tamanio, String color) {
 
@@ -24,6 +25,8 @@ public class Alien {
 		this.precioCuerpo = this.tamanio * 0.20;
 		this.precioExtremidad = this.tamanio * 0.10;
 		this.precioOjo = this.tamanio * 0.05;
+		this.precioTotal = 0.0;
+		calcularPrecioTotal();
 	}
 
 	public int getTamanio() {
@@ -58,11 +61,15 @@ public class Alien {
 		return precioCuerpo;
 	}
 
+	public double getPrecioTotal() {
+		return precioTotal;
+	}
+
 	public void imprimir() {
 		String mensaje = "===== DATOS ALIENS=====" + "\n tamanio :" + tamanio + "\n color :" + color
 				+ "\n numero Ojos :" + numeroOjos + "\n número Brazos :" + numeroBrazos + "\n número Pies :"
 				+ numeroPies + "\n precio Extremidades :" + precioExtremidad + "\n precio Ojos :" + precioOjo
-				+ "\n precio Cuerpo :" + precioCuerpo;
+				+ "\n precio Cuerpo :" + precioCuerpo + "\n precio Total :" + precioTotal;
 		System.out.println(mensaje);
 	}
 
@@ -72,6 +79,7 @@ public class Alien {
 			this.numeroBrazos = this.numeroBrazos + cantidadBrazos;
 			// forma corta para la suma del lado izquiero+ lado derecho
 //			this.numeroBrazos += cantidadBrazos;
+			calcularPrecioTotal();
 			return true;
 		} else {
 			return false;
@@ -82,6 +90,7 @@ public class Alien {
 		int totalExtremidades = this.numeroBrazos + this.numeroPies;
 		if (totalExtremidades <= 10) {
 			this.numeroPies += cantidadPiernas;
+			calcularPrecioTotal();
 			return true;
 		} else {
 			return false;
@@ -102,9 +111,18 @@ public class Alien {
 
 		if ((numeroOjos + cantidadOjos) <= maximoOjos) {
 			numeroOjos += cantidadOjos;
+			calcularPrecioTotal();
 			return true;
 		} else {
 			return false;
 		}
 	}
+
+	public void calcularPrecioTotal() {
+		int totalExtremidades = this.numeroBrazos + this.numeroPies;
+
+		this.precioTotal = this.precioCuerpo + (totalExtremidades * this.precioExtremidad)
+				+ (this.numeroOjos * this.precioOjo);
+	}
+
 }
